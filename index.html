@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Honnette Divine - Portfolio</title>
+    <meta name="description" content="Honnette Divine - ALU Student, Women Empowerment Advocate, and Job Creation Champion. Explore my journey in empowering women and creating opportunities.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .page { display: none; }
+        .page.active { display: block; }
+        .nav-link.active { color: #3b82f6; border-bottom: 2px solid #3b82f6; }
+        .fade-in { animation: fadeIn 0.8s ease-out; }
+        @keyframes fadeIn { 
+            from { opacity: 0; transform: translateY(30px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .gradient-bg { 
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+            position: relative;
+        }
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ec4899" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="%23a855f7" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="%233b82f6" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        }
+        .card-hover { 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+        }
+        .card-hover:hover { 
+            transform: translateY(-12px) scale(1.03); 
+            box-shadow: 0 32px 64px -12px rgba(59, 130, 246, 0.25); 
+        }
+        .timeline-line {
+            background: linear-gradient(to bottom, #3b82f6, #1e40af);
+        }
+        .floating { animation: floating 4s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .skill-bar {
+            background: linear-gradient(90deg, #3b82f6, #1e40af);
+            height: 6px;
+            border-radius: 3px;
+            transition: width 1.2s ease-out;
+        }
+        .mobile-menu { transform: translateX(-100%); transition: transform 0.3s ease; }
+        .mobile-menu.open { transform: translateX(0); }
+        .empowerment-bg {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 25%, #fbbf24 50%, #f59e0b 75%, #d97706 100%);
+        }
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        .message-card {
+            background: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 font-sans">
+    <!-- Navigation -->
+    <nav class="glass-effect shadow-xl sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="text-2xl font-bold">
+                    <span class="text-gradient">Honnette Divine</span>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <button onclick="showPage('home')" class="nav-link px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors active font-medium">Home</button>
+                    <button onclick="showPage('artifacts')" class="nav-link px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">Artifacts</button>
+                    <button onclick="showPage('timeline')" class="nav-link px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">Timeline</button>
+                    <button onclick="showPage('contact')" class="nav-link px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">Contact</button>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden text-gray-700 hover:text-blue-600">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="mobile-menu fixed top-16 left-0 w-full glass-effect shadow-xl md:hidden">
+            <div class="px-4 py-2 space-y-2">
+                <button onclick="showPage('home'); toggleMobileMenu()" class="nav-link block w-full text-left px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">Home</button>
+                <button onclick="showPage('artifacts'); toggleMobileMenu()" class="nav-link block w-full text-left px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">Artifacts</button>
+                <button onclick="showPage('timeline'); toggleMobileMenu()" class="nav-link block w-full text-left px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">Timeline</button>
+                <button onclick="showPage('contact'); toggleMobileMenu()" class="nav-link block w-full text-left px-3 py-2 text-gray-700 hover:text-blue-600 transition-colors font-medium">Contact</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <div class="gradient-bg min-h-screen flex items-center relative">
+            <div class="max-w-6xl mx-auto px-4 py-20 relative z-10">
+                <div class="text-center text-gray-800 fade-in">
+                    <!-- Profile Picture -->
+                    <div class="mb-8">
+                        <div class="w-56 h-56 mx-auto rounded-full bg-gradient-to-br from-blue-500 to-blue-700 p-1 shadow-2xl floating relative">
+                            <div class="w-full h-full rounded-full bg-white p-2">
+                                <div class="w-full h-full rounded-full bg-cover bg-center bg-no-repeat shadow-inner" style="background-image: url('Assets/profile.jpeg');">
+                                </div>
+                            </div>
+                            <!-- Decorative elements -->
+                            <div class="absolute -top-2 -right-2 w-6 h-6 bg-blue-400 rounded-full animate-pulse"></div>
+                            <div class="absolute -bottom-2 -left-2 w-4 h-4 bg-blue-500 rounded-full animate-pulse" style="animation-delay: 0.5s;"></div>
+                            <div class="absolute top-1/2 -right-3 w-3 h-3 bg-blue-600 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+                        </div>
+                    </div>
+                    
+                    <h1 class="text-7xl font-bold mb-6 text-gradient">Honnette Divine</h1>
+                    <p class="text-3xl mb-8 text-gray-700 font-medium">Women Empowerment Advocate • Job Creation Champion • ALU Student</p>
+                    
+                    <!-- Bio Cards -->
+                    <div class="max-w-6xl mx-auto mb-12">
+                        <!-- Mission and Vision Cards Row -->
+                        <div class="grid md:grid-cols-2 gap-8 mb-8">
+                            <!-- Mission Card -->
+                            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl card-hover">
+                                <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-heart text-white text-2xl"></i>
+                                </div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4">My Mission</h3>
+                                    <p class="text-lg text-gray-600 leading-relaxed text-justify">
+                                        I'm a passionate ALU student on a mission to empower women and create meaningful job opportunities across Africa. 
+                                        Through innovative initiatives, mentorship programs, and community engagement, I'm dedicated to breaking barriers 
+                                        and building bridges for women to thrive in every sector.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Vision Card -->
+                            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl card-hover">
+                                <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-eye text-white text-2xl"></i>
+                                </div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-4">My Vision</h3>
+                                    <p class="text-lg text-gray-600 leading-relaxed text-justify">
+                                        My journey is fueled by the belief that when women are empowered, entire communities transform. I combine 
+                                        academic excellence with practical solutions to address gender inequality and economic challenges, creating 
+                                        sustainable pathways for women's success and leadership.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Skills and Focus Areas Cards Row -->
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <!-- Skills Section -->
+                            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl card-hover">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">Core Competencies</h3>
+                                <div class="space-y-6">
+                                    <div>
+                                        <div class="flex justify-between mb-3">
+                                            <span class="text-gray-700 font-semibold text-lg">Women Empowerment Programs</span>
+                                            <span class="text-gray-500 font-bold text-lg">95%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-3">
+                                            <div class="skill-bar rounded-full" style="width: 95%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-3">
+                                            <span class="text-gray-700 font-semibold text-lg">Job Creation Strategies</span>
+                                            <span class="text-gray-500 font-bold text-lg">90%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-3">
+                                            <div class="skill-bar rounded-full" style="width: 90%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-3">
+                                            <span class="text-gray-700 font-semibold text-lg">Community Leadership</span>
+                                            <span class="text-gray-500 font-bold text-lg">92%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-3">
+                                            <div class="skill-bar rounded-full" style="width: 92%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between mb-3">
+                                            <span class="text-gray-700 font-semibold text-lg">Strategic Planning</span>
+                                            <span class="text-gray-500 font-bold text-lg">88%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-3">
+                                            <div class="skill-bar rounded-full" style="width: 88%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Key Focus Areas Card -->
+                            <div class="bg-white/90 backdrop-blur-sm p-8 rounded-3xl shadow-2xl card-hover">
+                                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Key Focus Areas</h3>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-2xl text-center">
+                                        <i class="fas fa-fist-raised text-blue-600 text-2xl mb-2"></i>
+                                        <span class="text-blue-800 font-semibold text-sm">Women Empowerment</span>
+                                    </div>
+                                    <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-2xl text-center">
+                                        <i class="fas fa-briefcase text-blue-600 text-2xl mb-2"></i>
+                                        <span class="text-blue-800 font-semibold text-sm">Job Creation</span>
+                                    </div>
+                                    <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-2xl text-center">
+                                        <i class="fas fa-users text-blue-600 text-2xl mb-2"></i>
+                                        <span class="text-blue-800 font-semibold text-sm">Leadership</span>
+                                    </div>
+                                    <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-4 rounded-2xl text-center">
+                                        <i class="fas fa-handshake text-blue-600 text-2xl mb-2"></i>
+                                        <span class="text-blue-800 font-semibold text-sm">Community Impact</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <!-- Links -->
+                    <div class="flex flex-wrap justify-center gap-6 mt-12">
+                        <a href="https://docs.google.com/document/d/1Kpug60IZ8v5bfhklkeOf1x-4b8JPoiEmFNZw4uLUCqo/edit?usp=sharing" target="_blank" class="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-10 py-4 rounded-full font-semibold hover:from-blue-600 hover:to-blue-800 transition-all duration-300 shadow-xl card-hover flex items-center gap-3">
+                            <i class="fas fa-file-pdf"></i> Resume
+                        </a>
+                        <a href="https://docs.google.com/document/d/1aQ3AlprsBdJN_f--GeMxiFFvZnOPsJ4_bjnxYO7K07Y/edit?usp=sharing" target="_blank" class="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-10 py-4 rounded-full font-semibold hover:from-blue-600 hover:to-blue-800 transition-all duration-300 shadow-xl card-hover flex items-center gap-3 pulse-animation">
+                            <i class="fas fa-pen-fancy"></i> Leadership Essay
+                        </a>
+                        <a href="https://www.linkedin.com/in/divine-honnette-7993bb2a3/" target="_blank" class="bg-gradient-to-r from-blue-500 to-blue-700 text-white px-10 py-4 rounded-full font-semibold hover:from-blue-600 hover:to-blue-800 transition-all duration-300 shadow-xl card-hover flex items-center gap-3">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Artifacts Page -->
+    <div id="artifacts" class="page">
+        <div class="max-w-6xl mx-auto px-4 py-20">
+            <div class="text-center mb-16 fade-in">
+                <h1 class="text-5xl font-bold text-gray-800 mb-4">My Impact</h1>
+                <p class="text-2xl text-gray-600">Showcasing initiatives that empower women and create opportunities</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Give-back Activity at Kigeme Refugee Camp -->
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden card-hover fade-in">
+                    <div class="h-56 bg-cover bg-center bg-no-repeat" style="background-image: url('Assets/Kigeme refugee camp activity.jpeg');">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Give-back Activity at Kigeme Refugee Camp</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Organized and participated in a meaningful give-back activity at Kigeme Refugee Camp, distributing academic 
+                            materials to students. This initiative provided essential educational resources to refugee children, supporting 
+                            their learning journey and demonstrating our commitment to community service and educational empowerment.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-pink-600 font-semibold bg-pink-100 px-4 py-2 rounded-full">Community Service</span>
+                            <a href="#" class="text-pink-600 hover:text-pink-800 transition-colors">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Internship at Impact Hope Rwanda -->
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden card-hover fade-in">
+                    <div class="h-56 bg-cover bg-center bg-no-repeat" style="background-image: url('Assets/Internship at Impact.jpeg');">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Internship at Impact Hope Rwanda</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Completed a valuable internship in the Livelihood department at Impact Hope Rwanda, where I gained hands-on 
+                            experience in developing sustainable livelihood programs. This experience deepened my understanding of community 
+                            development and provided practical skills in creating economic opportunities for vulnerable populations.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-purple-600 font-semibold bg-purple-100 px-4 py-2 rounded-full">Livelihood Development</span>
+                            <a href="#" class="text-purple-600 hover:text-purple-800 transition-colors">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tailoring Refugee Youth Training Project -->
+                <div class="bg-white rounded-2xl shadow-2xl overflow-hidden card-hover fade-in">
+                    <div class="h-56 bg-cover bg-center bg-no-repeat" style="background-image: url('Assets/Tailoring project.jpeg');">
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Tailoring Refugee Youth Training Project at Masaka</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">
+                            Led a comprehensive tailoring training project for refugee youth in Masaka, providing them with practical 
+                            skills and entrepreneurial knowledge. This initiative empowered young refugees with marketable skills, enabling 
+                            them to create sustainable income sources and build better futures for themselves and their families.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-blue-600 font-semibold bg-blue-100 px-4 py-2 rounded-full">Skills Training</span>
+                            <a href="#" class="text-blue-600 hover:text-blue-800 transition-colors">
+                                <i class="fas fa-external-link-alt"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline Page -->
+    <div id="timeline" class="page">
+        <div class="max-w-5xl mx-auto px-4 py-20">
+            <div class="text-center mb-16 fade-in">
+                <h1 class="text-5xl font-bold text-gray-800 mb-4">My Journey</h1>
+                <p class="text-2xl text-gray-600">Milestones in women empowerment and community impact</p>
+            </div>
+            
+            <div class="relative">
+                <!-- Timeline Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-2 h-full timeline-line rounded-full"></div>
+                
+                <!-- Timeline Events -->
+                <div class="space-y-16">
+                    <!-- Event 1 - EmpowerHer Event 2024 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-12 text-right">
+                            <div class="bg-white p-8 rounded-2xl shadow-2xl card-hover">
+                                <div class="flex items-center justify-end mb-4">
+                                    <span class="text-sm text-blue-600 font-semibold bg-blue-100 px-4 py-2 rounded-full">2024</span>
+                                    <i class="fas fa-fist-raised text-blue-600 ml-3 text-xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">EmpowerHer Event 2024</h3>
+                                <p class="text-gray-600 leading-relaxed">Organized and led the EmpowerHer event, a comprehensive women empowerment conference that brought together 200+ women from across Rwanda. The event featured workshops on leadership, entrepreneurship, and personal development, creating a platform for women to network, learn, and inspire each other to pursue their dreams and career goals.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow-xl"></div>
+                        <div class="flex-1 pl-12"></div>
+                    </div>
+                    
+                    <!-- Event 2 - Raise Her Voice Event 2025 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-12"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow-xl"></div>
+                        <div class="flex-1 pl-12">
+                            <div class="bg-white p-8 rounded-2xl shadow-2xl card-hover">
+                                <div class="flex items-center mb-4">
+                                    <i class="fas fa-microphone text-blue-500 mr-3 text-xl"></i>
+                                    <span class="text-sm text-blue-600 font-semibold bg-blue-100 px-4 py-2 rounded-full">2025</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Raise Her Voice Event 2025</h3>
+                                <p class="text-gray-600 leading-relaxed">Participated in the Raise Her Voice event, a powerful platform amplifying women's voices and leadership across Africa. This inspiring event featured keynote speakers, panel discussions, and networking sessions focused on breaking gender barriers, promoting women's rights, and encouraging female leadership in various sectors including business, politics, and social impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 3 - GPAD Leadership Event 2023 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-12 text-right">
+                            <div class="bg-white p-8 rounded-2xl shadow-2xl card-hover">
+                                <div class="flex items-center justify-end mb-4">
+                                    <span class="text-sm text-blue-600 font-semibold bg-blue-100 px-4 py-2 rounded-full">2023</span>
+                                    <i class="fas fa-users text-blue-500 ml-3 text-xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">GPAD Leadership Event 2023</h3>
+                                <p class="text-gray-600 leading-relaxed">Attended the Global Partnership for African Development (GPAD) Leadership Event, where I gained valuable insights into African development challenges and solutions. The event focused on youth leadership, sustainable development, and innovative approaches to addressing social and economic issues across the continent, inspiring my commitment to women empowerment and community development.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow-xl"></div>
+                        <div class="flex-1 pl-12"></div>
+                    </div>
+                    
+                    <!-- Event 4 - Business of Conservation Conference 2023 -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-12"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow-xl"></div>
+                        <div class="flex-1 pl-12">
+                            <div class="bg-white p-8 rounded-2xl shadow-2xl card-hover">
+                                <div class="flex items-center mb-4">
+                                    <i class="fas fa-leaf text-blue-500 mr-3 text-xl"></i>
+                                    <span class="text-sm text-blue-600 font-semibold bg-blue-100 px-4 py-2 rounded-full">2023</span>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Business of Conservation Conference 2023</h3>
+                                <p class="text-gray-600 leading-relaxed">Participated in the Business of Conservation Conference, exploring the intersection of environmental sustainability and economic development. This conference provided insights into how conservation efforts can create job opportunities and economic benefits for local communities, particularly for women, inspiring my approach to combining environmental awareness with women's economic empowerment initiatives.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Event 5 - Let's Talk Love - ALU Christian Fellowship -->
+                    <div class="relative flex items-center">
+                        <div class="flex-1 pr-12 text-right">
+                            <div class="bg-white p-8 rounded-2xl shadow-2xl card-hover">
+                                <div class="flex items-center justify-end mb-4">
+                                    <span class="text-sm text-blue-600 font-semibold bg-blue-100 px-4 py-2 rounded-full">2023</span>
+                                    <i class="fas fa-heart text-blue-500 ml-3 text-xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-4">Let's Talk Love - ALU Christian Fellowship</h3>
+                                <p class="text-gray-600 leading-relaxed">Engaged in the "Let's Talk Love" series organized by ALU Christian Fellowship, where we explored topics of love, relationships, and personal values from a faith-based perspective. This experience deepened my understanding of building healthy relationships and community bonds, which has influenced my approach to creating supportive networks for women and fostering inclusive environments in my empowerment initiatives.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-blue-500 rounded-full border-4 border-white shadow-xl"></div>
+                        <div class="flex-1 pl-12"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page">
+        <div class="max-w-5xl mx-auto px-4 py-20">
+            <div class="text-center mb-16 fade-in">
+                <h1 class="text-5xl font-bold text-gray-800 mb-4">Let's Connect</h1>
+                <p class="text-2xl text-gray-600">Ready to empower women and create opportunities together?</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-16">
+                <!-- Contact Information -->
+                <div class="space-y-8 fade-in">
+                    <div class="bg-white p-8 rounded-2xl shadow-2xl card-hover">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-pink-100 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-envelope text-pink-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Email</h3>
+                                <p class="text-gray-600 text-lg">d.honnette@alustudent.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-2xl card-hover">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-phone text-purple-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Phone</h3>
+                                <p class="text-gray-600 text-lg">+250 798 619 978</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-8 rounded-2xl shadow-2xl card-hover">
+                        <div class="flex items-center mb-6">
+                            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fas fa-map-marker-alt text-blue-600 text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Location</h3>
+                                <p class="text-gray-600 text-lg">Kigali, Rwanda</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Social Media Links & Message Card -->
+                <div class="fade-in">
+                    <h3 class="text-3xl font-bold text-gray-800 mb-8">Connect With Me</h3>
+                    <div class="space-y-6">
+                        <a href="https://www.linkedin.com/in/divine-honnette-7993bb2a3/" target="_blank" class="flex items-center p-6 bg-white rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 card-hover">
+                            <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fab fa-linkedin text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800">LinkedIn</h4>
+                                <p class="text-gray-600">Connect professionally</p>
+                            </div>
+                        </a>
+                        
+                        <a href="https://www.instagram.com/honnette503/" target="_blank" class="flex items-center p-6 bg-white rounded-2xl shadow-2xl hover:shadow-3xl transition-all duration-300 card-hover">
+                            <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-purple-500 rounded-2xl flex items-center justify-center mr-6">
+                                <i class="fab fa-instagram text-white text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xl font-bold text-gray-800">Instagram</h4>
+                                <p class="text-gray-600">Follow my journey</p>
+                            </div>
+                        </a>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Add active class to clicked nav link
+            event.target.classList.add('active');
+            
+            // Add fade-in animation to page content
+            const activePageElements = document.querySelectorAll(`#${pageId} .fade-in`);
+            activePageElements.forEach((element, index) => {
+                element.style.animation = 'none';
+                setTimeout(() => {
+                    element.style.animation = `fadeIn 0.8s ease-out ${index * 0.1}s both`;
+                }, 10);
+            });
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('open');
+        }
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuButton = event.target.closest('button[onclick="toggleMobileMenu()"]');
+            
+            if (!mobileMenu.contains(event.target) && !menuButton) {
+                mobileMenu.classList.remove('open');
+            }
+        });
+        
+        // Initialize page animations on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            fadeElements.forEach((element, index) => {
+                element.style.animation = `fadeIn 0.8s ease-out ${index * 0.1}s both`;
+            });
+            
+            // Animate skill bars when about page is visible
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const skillBars = entry.target.querySelectorAll('.skill-bar');
+                        skillBars.forEach(bar => {
+                            const width = bar.style.width;
+                            bar.style.width = '0%';
+                            setTimeout(() => {
+                                bar.style.width = width;
+                            }, 300);
+                        });
+                    }
+                });
+            });
+            
+            const aboutPage = document.getElementById('about');
+            if (aboutPage) {
+                observer.observe(aboutPage);
+            }
+        });
+    </script>
+</body>
+</html>
